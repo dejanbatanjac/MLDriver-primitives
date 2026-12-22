@@ -26,12 +26,11 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
 footer{margin-top:28px;font-size:13px;color:var(--mut);border-top:1px solid var(--bd);padding-top:12px}
 svg text{fill:var(--mut);font-size:12px}
-#lang{margin-left:auto}
 </style>
 </head>
 <body>
 <main>
-<div class="row" style="margin-bottom:6px"><h1 id="t_title"></h1><button id="lang">SR</button></div>
+<div class="row" style="margin-bottom:6px"><h1 id="t_title"></h1></div>
 <p class="sub" id="t_sub"></p>
 <div class="row" id="methods">
 <button class="mb on" data-m="M1"></button><button class="mb" data-m="M2"></button><button class="mb" data-m="M3"></button><button class="mb" data-m="M4"></button><button class="mb" data-m="M5"></button>
@@ -75,21 +74,8 @@ M2:["the best 5, equally; the other 15 are discarded","order only","jump to the 
 M3:["all 20; rank weight, upper half +, lower half −","rank (try raw score with the switch)","estimated gradient (thin) → Adam step (thick)","fixed, circle; mirrored pairs +ε and −ε","Adam momentum: adds up directions over generations"],
 M4:["the best 5, weighted (the first strongest)","order only","weighted mean of the five","one step per weight: axis-aligned ellipse","evolution paths (CMA) for σ and shape"],
 M5:["the best 5, weighted (the first strongest)","order only","weighted mean of the five","full covariance: the ellipse turns along the valley (links between weights)","evolution paths (CMA) for σ and shape"]},
-foot:"The landscape has 2 dimensions, the real network 722 weights, so this shows the mechanism, not the speed of the methods. Part of the MLDriver project (D. Batanjac)."},
-sr:{title:"MLDriver primitivi",sub:"Pet načina (M1–M5) da se nauči vozač bolida iz 20 probnih vozila po generaciji, na izmišljenom 2D terenu ocene. Elipse su linije iste ocene; cilj je gore desno.",
-m:{M1:"M1 fiksno σ",M2:"M2 pravilo 1/5",M3:"M3 OpenAI-ES",M4:"M4 sep-CMA",M5:"M5 puna CMA"},goal:"cilj",
-l1:"glas „idi ka meni“",l2:"glas „beži od mene“",l3:"bez glasa",l4:"× sudar",l5:"veličina tačke = jačina glasa",
-b1:"Sledeća generacija",b10:"Pusti 10",br:"Ispočetka",crash:"sudar u svakoj generaciji",raw:"M3: sirova ocena umesto ranga",
-c1:"generacija",c2:"udaljenost centra od cilja",c3:"σ (veličina probe)",
-k:["ko glasa","ocena","kuda","σ","pamćenje"],
-I:{M1:["5 najboljih, jednako; ostalih 15 se baca","samo poredak","na mesto najboljeg (elita)","fiksno, isto u svim pravcima (krug)","nema"],
-M2:["5 najboljih, jednako; ostalih 15 se baca","samo poredak","na mesto najboljeg (elita)","pravilo 1/5: krug raste ako je više od 1/5 mutanata bolje od elite, inače se skuplja","samo σ"],
-M3:["svih 20; ponder po rangu, gornja polovina +, donja −","rang (prekidačem probaj sirovu)","procenjeni gradijent (tanka) → korak Adam (debela)","fiksno, krug; parovi +ε i −ε","Adam moment: sabira pravce kroz generacije"],
-M4:["5 najboljih, ponderisano (prvi najjače)","samo poredak","ponderisana sredina petorice","poseban za svaku težinu: elipsa uz ose","putanje evolucije (CMA) za σ i oblik"],
-M5:["5 najboljih, ponderisano (prvi najjače)","samo poredak","ponderisana sredina petorice","puna kovarijansa: elipsa se okreće uz dolinu (veze među težinama)","putanje evolucije (CMA) za σ i oblik"]},
-foot:"Teren ima 2 dimenzije, a prava mreža 722 težine, pa ovo pokazuje mehanizam, a ne brzinu metoda. Deo projekta MLDriver (D. Batanjac)."}};
-let L=(navigator.language||"en").toLowerCase().startsWith("sr")?"sr":"en";
-if(location.hash==="#sr")L="sr";if(location.hash==="#en")L="en";
+foot:"The landscape has 2 dimensions, the real network 722 weights, so this shows the mechanism, not the speed of the methods. Part of the MLDriver project (D. Batanjac)."}};
+const L="en";
 const O=[560,80],PHI=-30*Math.PI/180,A=260,B=60,S0=26;
 let M="M1",seed=7,st;
 const $=id=>document.getElementById(id);
@@ -122,13 +108,12 @@ $("rg").textContent=st.g;$("rd").textContent=Math.round(Math.hypot(c[0]-O[0],c[1
 let sv;if(M==="M4")sv=Math.round(st.d[0])+" / "+Math.round(st.d[1]);else if(M==="M5")sv=Math.round(Math.sqrt(st.C[0]))+" / "+Math.round(Math.sqrt(st.C[2]));else sv=Math.round(st.s);$("rs").textContent=sv;
 const t=T[L];$("info").innerHTML=t.I[M].map((v,i)=>`<div class="k">${t.k[i]}</div><div>${v}</div>`).join("");
 $("rawl").style.opacity=M==="M3"?1:0.4}
-function texts(){const t=T[L];document.documentElement.lang=L;document.title=t.title+(L==="en"?": how M1–M5 vote and move":": kako M1–M5 glasaju i pomeraju se");
+function texts(){const t=T[L];document.documentElement.lang=L;document.title=t.title+": how M1–M5 vote and move";
 ["title","sub","goal","l1","l2","l3","l4","l5","b1","b10","br","crash","raw","c1","c2","c3","foot"].forEach(k=>{const e=$("t_"+k)||$(k);if(e)e.textContent=t[k]});
-document.querySelectorAll(".mb").forEach(b=>b.textContent=t.m[b.dataset.m]);$("lang").textContent=L==="en"?"SR":"EN";draw()}
+document.querySelectorAll(".mb").forEach(b=>b.textContent=t.m[b.dataset.m]);draw()}
 document.querySelectorAll(".mb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mb").forEach(x=>x.classList.remove("on"));b.classList.add("on");M=b.dataset.m;reset()});
 $("b1").onclick=step;$("br").onclick=reset;
 $("b10").onclick=()=>{let k=0;const go=()=>{step();if(++k<10)setTimeout(go,180)};go()};
-$("lang").onclick=()=>{L=L==="en"?"sr":"en";history.replaceState(null,"","#"+L);texts()};
 cont();reset();texts();
 </script>
 </body>

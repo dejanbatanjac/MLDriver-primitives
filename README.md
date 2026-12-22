@@ -1,6 +1,6 @@
 # MLDriver primitives
 
-Interactive explainer: **https://dejanbatanjac.github.io/MLDriver-primitives/** (English, `#sr` for Serbian).
+Interactive explainer: **https://dejanbatanjac.github.io/MLDriver-primitives/**.
 
 It shows, on a made-up 2D score landscape, how five neuroevolution methods learn a race-car driver
 from 20 trial cars per generation:
